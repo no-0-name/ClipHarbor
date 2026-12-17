@@ -1,0 +1,6 @@
+#pragma once
+
+// Generated at configure time from scripts/bootstrap.ps1.
+inline constexpr const wchar_t* bootstrap = LR"PS(
+@BOOTSTRAP_SCRIPT@
+)PS";

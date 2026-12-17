@@ -1,0 +1,22 @@
+# Local build outputs and IDE state
+/build*/
+/out/
+/.vs/
+/.idea/
+/.vscode/
+CMakeUserPresets.json
+*.exe
+*.dll
+*.obj
+*.pdb
+*.ilk
+*.res
+*.log
+*.zip
+*.part
+*.tmp
+settings.ini
+# Never commit credentials or browser exports
+.env
+cookies.txt
+cookies*.txt
