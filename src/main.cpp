@@ -27,7 +27,7 @@ constexpr DWORD rgb(int r,int g,int b) {
 // Application state (owned by the Win32 UI thread).
 HINSTANCE instance;
 HWND win,header,sub,urlEdit,pathEdit,formatBox,go,cancel,openFolder,update,browse,status,progress,logBox;
-HFONT normal,titleFont,small;
+HFONT normal,titleFont,smallFont;
 HBRUSH bg,headBg,white;
 int dpi=96;
 bool busy=false,cancelled=false;
@@ -389,9 +389,9 @@ void chooseFolder() {
 void createUI() {
     normal=CreateFontW(-sc(15),0,0,0,400,0,0,0,1,0,0,5,0,L"Segoe UI");
     titleFont=CreateFontW(-sc(29),0,0,0,600,0,0,0,1,0,0,5,0,L"Segoe UI");
-    small=CreateFontW(-sc(13),0,0,0,400,0,0,0,1,0,0,5,0,L"Segoe UI");
+    smallFont=CreateFontW(-sc(13),0,0,0,400,0,0,0,1,0,0,5,0,L"Segoe UI");
     header=control(L"STATIC",L"   ClipHarbor   /   Media Downloader",0,0,0,704,50,0,0,titleFont);
-    sub=control(L"STATIC",L"    YOUTUBE SHORTS   /   TIKTOK   /   INSTAGRAM REELS",0,0,50,704,27,0,0,small);
+    sub=control(L"STATIC",L"    YOUTUBE SHORTS   /   TIKTOK   /   INSTAGRAM REELS",0,0,50,704,27,0,0,smallFont);
     control(L"STATIC",L"01  Ссылка на видео",0,24,94,650,22);
     urlEdit=control(L"EDIT",L"",0x10080,24,119,656,30,101,0x200);
     SendMessageW(urlEdit,0xC5,4095,0);
@@ -414,10 +414,10 @@ void createUI() {
     status=control(L"STATIC",toolsReady()?L"Готово к загрузке":L"Готово. При первой загрузке потребуется подготовка компонентов.",0,24,361,656,25);
     progress=control(L"msctls_progress32",L"",1,24,389,656,15);
     SendMessageW(progress,0x406,0,100);
-    control(L"STATIC",L"ЖУРНАЛ  /  ход загрузки и диагностика",0,24,419,656,21,0,0,small);
-    logBox=control(L"EDIT",L"",0x10000|0x200000|0x1000|0x800|0x40|4,24,443,656,119,109,0x200,small);
+    control(L"STATIC",L"ЖУРНАЛ  /  ход загрузки и диагностика",0,24,419,656,21,0,0,smallFont);
+    logBox=control(L"EDIT",L"",0x10000|0x200000|0x1000|0x800|0x40|4,24,443,656,119,109,0x200,smallFont);
     SendMessageW(logBox,0xC5,100000,0);
-    control(L"STATIC",L"Только доступные материалы, на скачивание которых у вас есть разрешение.",0,24,574,656,21,0,0,small);
+    control(L"STATIC",L"Только доступные материалы, на скачивание которых у вас есть разрешение.",0,24,574,656,21,0,0,smallFont);
     fallback[0]=0;
     GetEnvironmentVariableW(L"USERPROFILE",fallback,PATHCAP);
     if(fallback[0])append(fallback,PATHCAP,L"\\Downloads");
@@ -497,7 +497,7 @@ LRESULT CALLBACK wndProc(HWND h,UINT msg,WPARAM wp,LPARAM lp) {
         closeProcess();
         DeleteObject(normal);
         DeleteObject(titleFont);
-        DeleteObject(small);
+        DeleteObject(smallFont);
         DeleteObject(bg);
         DeleteObject(headBg);
         DeleteObject(white);
